@@ -25,17 +25,17 @@
 
 خريطة المحتوى:
 
-- `docs/` التحليلات الرئيسة الثنائية اللغة.
+- الملفات في المجلد الرئيسي: التحليلات الرئيسة الثنائية اللغة.
 - `data/` ملفات الجرد العددي المساعدة.
 - `references/anthropic-ai-claude-code/` إحالات موجزة إلى المشروع الأصلي ووثائقه الرسمية.
 - `notes/` ملاحظات قرائية مكملة.
 
 كيفية القراءة المقترحة:
 
-1. ابدأ بـ `docs/00_scope_and_method.md`
-2. ثم `docs/01_source_fingerprint.md`
-3. ثم `docs/02_execution_path.md`
-4. ثم `docs/03_architecture_map.md`
+1. ابدأ بـ `00_scope_and_method.md`
+2. ثم `01_source_fingerprint.md`
+3. ثم `02_execution_path.md`
+4. ثم `03_architecture_map.md`
 5. ثم بقية الملفات بحسب المحور الذي يهمك
 
 تنبيه:
@@ -69,17 +69,17 @@ Inspected source fingerprint:
 
 Repository map:
 
-- `docs/` main bilingual analysis documents
+- `` main bilingual analysis documents
 - `data/` supporting quantitative inventories
 - `references/anthropic-ai-claude-code/` short upstream references and official links
 - `notes/` supplementary reading notes
 
 Suggested reading order:
 
-1. `docs/00_scope_and_method.md`
-2. `docs/01_source_fingerprint.md`
-3. `docs/02_execution_path.md`
-4. `docs/03_architecture_map.md`
+1. `00_scope_and_method.md`
+2. `01_source_fingerprint.md`
+3. `02_execution_path.md`
+4. `03_architecture_map.md`
 5. Continue by topic
 
 Notice:
