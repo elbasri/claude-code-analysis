@@ -1,0 +1,18 @@
+file,skill_name,description_excerpt
+batch.ts,batch,"Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each open a PR."
+claudeApi.ts,claude-api,Build apps with the Claude API or Anthropic SDK.\n
+claudeApiContent.ts,,
+claudeInChrome.ts,claude-in-chrome,"Automates your Chrome browser to interact with web pages - clicking elements, filling forms, capturing screenshots, reading console logs, and navigating sites. Opens pages in new tabs within your existing Chrome session. Requires site-level permissions before executing (configured in the extension)."
+debug.ts,debug,
+index.ts,,
+keybindings.ts,keybindings-help,"Use when the user wants to customize keyboard shortcuts, rebind keys, add chord bindings, or modify ~/.claude/keybindings.json. Examples: ""rebind ctrl+s"", ""add a chord shortcut"", ""change the submit key"", ""customize keybindings""."
+loop.ts,loop,"Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo, defaults to 10m)"
+loremIpsum.ts,lorem-ipsum,"Generate filler text for long context testing. Specify token count as argument (e.g., /lorem-ipsum 50000). Outputs approximately the requested number of tokens. Ant-only."
+remember.ts,remember,"Review auto-memory entries and propose promotions to CLAUDE.md, CLAUDE.local.md, or shared memory. Also detects outdated, conflicting, and duplicate entries across memory layers."
+scheduleRemoteAgents.ts,schedule,"Create, update, list, or run scheduled remote agents (triggers) that execute on a cron schedule."
+simplify.ts,simplify,"Review changed code for reuse, quality, and efficiency, then fix any issues found."
+skillify.ts,skillify,
+stuck.ts,stuck,[ANT-ONLY] Investigate frozen/stuck/slow Claude Code sessions on this machine and post a diagnostic report to #claude-code-feedback.
+updateConfig.ts,update-config,"Use this skill to configure the Claude Code harness via settings.json. Automated behaviors (""from now on when X"", ""each time X"", ""whenever X"", ""before/after X"") require hooks configured in settings.json - the harness executes these, not Claude, so memory/preferences cannot fulfill them. Also use for: permissions (""allow X"", ""add permission"", ""move permission to""), env vars (""set X=Y""), hook troubleshooting, or any changes to settings.json/settings.local.json files. Examples: ""allow npm commands"", ""add bq permission to global settings"", ""move permission to user settings"", ""set DEBUG=true"", ""when claude stops show X"". For simple settings like theme/model, use Config tool."
+verify.ts,verify,
+verifyContent.ts,,

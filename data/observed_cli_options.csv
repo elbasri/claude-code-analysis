@@ -1,0 +1,125 @@
+option,description
+"-d, --debug [filter]","Enable debug mode with optional category filtering (e.g., ""api,hooks"" or ""!1p,!file"")"
+--debug-file <path>,Write debug logs to a specific file path (implicitly enables debug mode)
+--verbose,Override verbose mode setting from config
+"-p, --print",Print response and exit (useful for pipes). Note: The workspace trust dialog is skipped when Claude is run with the -p mode. Only use this flag in directories you trust.
+--bare,"Minimal mode: skip hooks, LSP, plugin sync, attribution, auto-memory, background prefetches, keychain reads, and CLAUDE.md auto-discovery. Sets CLAUDE_CODE_SIMPLE=1. Anthropic auth is strictly ANTHROPIC_API_KEY or apiKeyHelper via --settings (OAuth and keychain are never read). 3P providers (Bedrock/Vertex/Foundry) use their own credentials. Skills still resolve via /skill-name. Explicitly provide context via: --system-prompt[-file], --append-system-prompt[-file], --add-dir (CLAUDE.md dirs), --mcp-config, --settings, --agents, --plugin-dir."
+--include-hook-events,Include all hook lifecycle events in the output stream (only works with --output-format=stream-json)
+--include-partial-messages,Include partial message chunks as they arrive (only works with --print and --output-format=stream-json)
+--mcp-debug,[DEPRECATED. Use --debug instead] Enable MCP debug mode (shows MCP server errors)
+--dangerously-skip-permissions,Bypass all permission checks. Recommended only for sandboxes with no internet access.
+--allow-dangerously-skip-permissions,"Enable bypassing all permission checks as an option, without it being enabled by default. Recommended only for sandboxes with no internet access."
+--replay-user-messages,Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)
+"--allowedTools, --allowed-tools <tools...>","Comma or space-separated list of tool names to allow (e.g. ""Bash(git:*) Edit"")"
+--tools <tools...>,"Specify the list of available tools from the built-in set. Use """" to disable all tools, ""default"" to use all tools, or specify tool names (e.g. ""Bash,Edit,Read"")."
+"--disallowedTools, --disallowed-tools <tools...>","Comma or space-separated list of tool names to deny (e.g. ""Bash(git:*) Edit"")"
+--mcp-config <configs...>,Load MCP servers from JSON files or strings (space-separated)
+"-c, --continue",Continue the most recent conversation in the current directory
+"-r, --resume [value]","Resume a conversation by session ID, or open interactive picker with optional search term"
+--fork-session,"When resuming, create a new session ID instead of reusing the original (use with --resume or --continue)"
+--from-pr [value],"Resume a session linked to a PR by PR number/URL, or open interactive picker with optional search term"
+--no-session-persistence,Disable session persistence - sessions will not be saved to disk and cannot be resumed (only works with --print)
+--betas <betas...>,Beta headers to include in API requests (API key users only)
+--fallback-model <model>,Enable automatic fallback to specified model when default model is overloaded (only works with --print)
+--settings <file-or-json>,Path to a settings JSON file or a JSON string to load additional settings from
+--add-dir <directories...>,Additional directories to allow tool access to
+--ide,Automatically connect to IDE on startup if exactly one valid IDE is available
+--strict-mcp-config,"Only use MCP servers from --mcp-config, ignoring all other MCP configurations"
+--session-id <uuid>,Use a specific session ID for the conversation (must be a valid UUID)
+"-n, --name <name>",Set a display name for this session (shown in /resume and terminal title)
+--agents <json>,JSON object defining custom agents (e.g. \
+--setting-sources <sources>,"Comma-separated list of setting sources to load (user, project, local)."
+--plugin-dir <path>,Load plugins from a directory for this session only (repeatable: --plugin-dir A --plugin-dir B)
+--disable-slash-commands,Disable all skills
+--chrome,Enable Claude in Chrome integration
+--no-chrome,Disable Claude in Chrome integration
+--file <specs...>,"File resources to download at startup. Format: file_id:relative_path (e.g., --file file_abc:doc.txt file_def:img.png)"
+"-w, --worktree [name]",Create a new git worktree for this session (optionally specify a name)
+--tmux,Create a tmux session for the worktree (requires --worktree). Uses iTerm2 native panes when available; use --tmux=classic for traditional tmux.
+--agent-teams,[ANT-ONLY] Force Claude to use multi-agent mode for solving problems
+"-d, --debug",Enable debug mode
+"-s, --scope <scope>","Configuration scope (local, user, or project) - if not specified, removes from whichever scope it exists in"
+--client-secret,Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)
+--port <number>,HTTP port
+--host <string>,Bind address
+--auth-token <token>,Bearer token for auth
+--unix <path>,Listen on a unix domain socket
+--workspace <dir>,Default working directory for sessions that do not specify cwd
+--idle-timeout <ms>,Idle timeout for detached sessions in ms (0 = never expire)
+--max-sessions <n>,Maximum concurrent sessions (0 = unlimited)
+--permission-mode <mode>,Permission mode for the remote session
+--local,e2e test mode — spawn the child CLI locally (skip ssh/deploy). 
+"-p, --print [prompt]",Print mode (headless)
+--output-format <format>,"Output format: text, json, stream-json"
+--email <email>,Pre-populate email address on the login page
+--sso,Force SSO login flow
+--console,Use Anthropic Console (API usage billing) instead of Claude subscription
+--claudeai,Use Claude subscription (default)
+--json,Output as JSON (default)
+--text,Output as human-readable text
+--available,Include available plugins from marketplaces (requires --json)
+--sparse <paths...>,Limit checkout to specific directories via git sparse-checkout (for monorepos). Example: --sparse .claude-plugin plugins
+--scope <scope>,"Where to declare the marketplace: user (default), project, or local"
+"-a, --all",Disable all enabled plugins
+--model <model>,Override which model is used
+"-l, --list",List recent published versions with ages
+--dry-run,Show what would be installed without installing
+--safe,Roll back to the server-pinned safe version (set by oncall during incidents)
+--force,Force installation even if already installed
+"-d, --description <text>",Task description
+"-l, --list <id>","Task list ID (defaults to ""tasklist"")"
+--pending,Show only pending tasks
+--subject <text>,Update subject
+--owner <agentId>,Set owner
+--clear-owner,Clear owner
+--output <file>,Write completion script directly to a file instead of stdout
+"-d2e, --debug-to-stderr",Enable debug mode (to stderr)
+--init,"Run Setup hooks with init trigger, then continue"
+--init-only,"Run Setup and SessionStart:startup hooks, then exit"
+--maintenance,"Run Setup hooks with maintenance trigger, then continue"
+--input-format <format>,"Input format (only works with --print): ""text"" (default), or ""stream-json"" (realtime streaming input)"
+--thinking <mode>,"Thinking mode: enabled (equivalent to adaptive), disabled"
+--max-thinking-tokens <tokens>,[DEPRECATED. Use --thinking instead for newer models] Maximum number of thinking tokens (only works with --print)
+--max-turns <turns>,Maximum number of agentic turns in non-interactive mode. This will early exit the conversation after the specified number of turns. (only works with --print)
+--max-budget-usd <amount>,Maximum dollar amount to spend on API calls (only works with --print)
+--task-budget <tokens>,API-side task budget in tokens (output_config.task_budget)
+--enable-auth-status,Enable auth status messages in SDK mode
+--permission-prompt-tool <tool>,MCP tool to use for permission prompts (only works with --print)
+--system-prompt <prompt>,System prompt to use for the session
+--system-prompt-file <file>,Read system prompt from a file
+--append-system-prompt <prompt>,Append a system prompt to the default system prompt
+--append-system-prompt-file <file>,Read system prompt from a file and append to the default system prompt
+--prefill <text>,Pre-fill the prompt input with text without submitting it
+--deep-link-origin,Signal that this session was launched from a deep link
+--deep-link-repo <slug>,Repo slug the deep link ?repo= parameter resolved to the current cwd
+--deep-link-last-fetch <ms>,"FETCH_HEAD mtime in epoch ms, precomputed by the deep link trampoline"
+--resume-session-at <message id>,"When resuming, only messages up to and including the assistant message with <message.id> (use with --resume in print mode)"
+--rewind-files <user-message-id>,Restore files to state at the specified user message and exit (requires --resume)
+--workload <tag>,Workload tag for billing-header attribution (cc_workload). Process-scoped; set by SDK daemon callers that spawn subprocesses for cron work. (only works with --print)
+--advisor <model>,Enable the server-side advisor tool with the specified model (alias or full ID).
+--delegate-permissions,[ANT-ONLY] Alias for --permission-mode auto.
+--dangerously-skip-permissions-with-classifiers,[ANT-ONLY] Deprecated alias for --permission-mode auto.
+--afk,[ANT-ONLY] Deprecated alias for --permission-mode auto.
+--tasks [id],"[ANT-ONLY] Tasks mode: watch for tasks and auto-process them. Optional id is used as both the task list ID and agent ID (defaults to ""tasklist"")."
+--enable-auto-mode,Opt in to auto mode
+--proactive,Start in proactive autonomous mode
+--messaging-socket-path <path>,Unix domain socket path for the UDS messaging server (defaults to a tmp path)
+--brief,Enable SendUserMessage tool for agent-to-user communication
+--assistant,Force assistant mode (Agent SDK daemon use)
+--channels <servers...>,MCP servers whose channel notifications (inbound push) should register this session. Space-separated server names.
+--dangerously-load-development-channels <servers...>,Load channel servers not on the approved allowlist. For local channel development only. Shows a confirmation dialog at startup.
+--agent-id <id>,Teammate agent ID
+--agent-name <name>,Teammate display name
+--team-name <name>,Team name for swarm coordination
+--agent-color <color>,Teammate UI color
+--plan-mode-required,Require plan mode before implementation
+--parent-session-id <id>,Parent session ID for analytics correlation
+--teammate-mode <mode>,"How to spawn teammates: ""tmux"", ""in-process"", or ""auto"""
+--agent-type <type>,Custom agent type for this teammate
+--sdk-url <url>,Use remote WebSocket endpoint for SDK I/O streaming (only with -p and stream-json format)
+--teleport [session],"Resume a teleport session, optionally specify session ID"
+--remote [description],Create a remote session with the given description
+--remote-control [name],Start an interactive session with Remote Control enabled (optionally named)
+--rc [name],Alias for --remote-control
+--hard-fail,Crash on logError calls instead of silently logging
+--cowork,Use cowork_plugins directory
