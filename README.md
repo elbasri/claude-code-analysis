@@ -1,4 +1,5 @@
-# claude-code-analysis
+# تحليل مستقل لعميل كلود كود الخاص بسطر الأوامر، ولسلوكه التشغيلي، ولمعماريته الوكيلة
+# Independent analysis of the Claude Code CLI client, runtime behavior, and agent architecture
 
 ## العربية
 
